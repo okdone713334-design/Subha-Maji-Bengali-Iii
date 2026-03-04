@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বাংলা অধ্যায় সমূহ - SEMESTER III | SUBHA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* বাংলার মাটি আর প্রকৃতির রঙ - পাটি সবুজ ও সোনালি গ্রেডিয়েন্ট */
+            background: linear-gradient(145deg, #C0E8D5 0%, #F5E6B2 50%, #FFDAB9 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Arial Unicode MS', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* বাংলার ঐতিহ্যবাহী আলপনা ব্যাকগ্রাউন্ড */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.08"><path d="M20 30 Q30 20 40 30 Q50 40 60 30 Q70 20 80 30" stroke="%238B4513" fill="none" stroke-width="1"/><circle cx="30" cy="60" r="5" fill="%23DAA520" opacity="0.3"/><circle cx="70" cy="50" r="8" fill="%23D2691E" opacity="0.2"/><path d="M20 80 Q40 70 50 85 Q60 95 80 80" stroke="%236B8E23" fill="none" stroke-width="1.5" opacity="0.2"/></svg>');
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: floatingAlpona 120s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatingAlpona {
+            from { background-position: 0 0; }
+            to { background-position: 400px 400px; }
+        }
+
+        /* ওনার বার - বাংলার মাটি ও সোনালি আভা */
+        .owner-bar {
+            background: rgba(210, 105, 30, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 100%;
+            text-align: center;
+            padding: 12px 0;
+            font-weight: bold;
+            color: #8B4513;
+            border-bottom: 2px solid rgba(218, 165, 32, 0.4);
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+            text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(139, 69, 19, 0.15);
+            font-family: 'Segoe UI', 'Arial Unicode MS', sans-serif;
+        }
+
+        .header {
+            margin-top: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 8px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(45deg, #8B4513, #DAA520, #2E5C3E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .semester-badge {
+            background: linear-gradient(135deg, rgba(218, 165, 32, 0.3), rgba(139, 69, 19, 0.3));
+            backdrop-filter: blur(8px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            color: #4A2C0D;
+            font-weight: bold;
+            margin: 15px 0 25px 0;
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            font-size: 1.4rem;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            color: #4A2C0D;
+            font-size: 1.8rem;
+            margin: 25px 0 15px 0;
+            text-align: left;
+            width: 100%;
+            max-width: 600px;
+            padding-left: 15px;
+            text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.3);
+            border-left: 6px solid #DAA520;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+        /* বাংলার মাটির রঙে ব্লার বাটন */
+        .btn {
+            background: rgba(222, 184, 135, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(218, 165, 32, 0.4);
+            color: #4A2C0D;
+            padding: 18px 25px;
+            width: 100%;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+            transition: 0.6s;
+            z-index: 1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: rgba(222, 184, 135, 0.4);
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 15px 35px rgba(139, 69, 19, 0.25);
+            border-color: #DAA520;
+        }
+
+        .btn-icon {
+            font-size: 2.5rem;
+            min-width: 60px;
+            text-align: center;
+            filter: drop-shadow(2px 4px 6px rgba(139, 69, 19, 0.3));
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn:hover .btn-icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .btn-content {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #4A2C0D;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .btn-author {
+            font-size: 1rem;
+            color: #8B4513;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .btn-arrow {
+            font-size: 1.8rem;
+            color: #DAA520;
+            opacity: 0.7;
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+            margin-left: 5px;
+        }
+
+        .btn:hover .btn-arrow {
+            opacity: 1;
+            transform: translateX(8px);
+            color: #8B4513;
+        }
+
+        /* বাংলার প্রকৃতি থেকে ফ্লোটিং এলিমেন্টস */
+        .floating-element {
+            position: fixed;
+            font-size: 2.5rem;
+            opacity: 0.25;
+            z-index: 1;
+            pointer-events: none;
+            animation: floatBengal 10s ease-in-out infinite;
+        }
+
+        @keyframes floatBengal {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(5deg); }
+        }
+
+        .element-1 { top: 15%; left: 3%; animation-delay: 0s; }  /* ধান */
+        .element-2 { top: 30%; right: 5%; animation-delay: 3s; } /* মাছ */
+        .element-3 { bottom: 20%; left: 5%; animation-delay: 5s; } /* পাখি */
+        .element-4 { bottom: 35%; right: 3%; animation-delay: 2s; } /* পাতা */
+
+        .footer-note {
+            color: #6B4423;
+            font-size: 1rem;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            background: rgba(245, 222, 179, 0.4);
+            backdrop-filter: blur(5px);
+            padding: 10px 35px;
+            border-radius: 50px;
+            border: 1px solid rgba(218, 165, 32, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- বাংলার প্রকৃতির ফ্লোটিং এলিমেন্টস -->
+    <div class="floating-element element-1">🌾</div> <!-- ধান -->
+    <div class="floating-element element-2">🐟</div> <!-- মাছ -->
+    <div class="floating-element element-3">🌿</div> <!-- পাতা -->
+    <div class="floating-element element-4">🕊️</div> <!-- পাখি -->
+
+    <div class="owner-bar">
+        Owner-Subha Maji
+    </div>
+
+    <div class="header">
+        <h1>📚 বাংলা অধ্যায় সমূহ</h1>
+    </div>
+
+    <div class="semester-badge">
+        🎓 SEMESTER - III 🎓
+    </div>
+
+    <!-- গল্প সেকশন -->
+    <div class="section-title">
+        <span>📖</span> গল্প
+    </div>
+
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">💝</span>
+            <span class="btn-content">
+                <span class="btn-title">আদরিণী — প্রভাতকুমার মুখোপাধ্যায়</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- কবিতা সেকশন -->
+    <div class="section-title">
+        <span>🎭</span> কবিতা
+    </div>
+
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">🌑</span>
+            <span class="btn-content">
+                <span class="btn-title">অন্ধকার লেখাগুচ্ছ — শ্রীজাত</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">🏆</span>
+            <span class="btn-content">
+                <span class="btn-title">দিগ্বিজয়ের রূপকথা — নবনীতা দেবসেন</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- প্রবন্ধ সেকশন -->
+    <div class="section-title">
+        <span>📝</span> প্রবন্ধ
+    </div>
+
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">🕉️</span>
+            <span class="btn-content">
+                <span class="btn-title">বাঙ্গালা ভাষা — স্বামী বিবেকানন্দ</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- ভারতীয় গল্প সেকশন -->
+    <div class="section-title">
+        <span>🇮🇳</span> ভারতীয় গল্প
+    </div>
+
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">👑</span>
+            <span class="btn-content">
+                <span class="btn-title">পোতরাজ — শঙ্কর রাও খারাট</span>
+                <span class="btn-author">অনুবাদ: সুনন্দন চক্রবর্তী</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- আন্তর্জাতিক কবিতা সেকশন -->
+    <div class="section-title">
+        <span>🌍</span> আন্তর্জাতিক কবিতা
+    </div>
+
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">🌟</span>
+            <span class="btn-content">
+                <span class="btn-title">তার সঙ্গে — পাবলো নেরুদা</span>
+                <span class="btn-author">অনুবাদ: শক্তি চট্টোপাধ্যায়</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- ভাষা সেকশন -->
+    <div class="section-title">
+        <span>🗣️</span> ভাষা
+    </div>
+
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">🌊</span>
+            <span class="btn-content">
+                <span class="btn-title">ভাষাবিজ্ঞান ও তার শাখাপ্রশাখা</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">🔊</span>
+            <span class="btn-content">
+                <span class="btn-title">ধ্বনিতত্ত্ব</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">📚</span>
+            <span class="btn-content">
+                <span class="btn-title">শব্দার্থতত্ত্ব</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- বাংলা শিল্প-সাহিত্য ও সংস্কৃতির ইতিহাস সেকশন -->
+    <div class="section-title">
+        <span>🎨</span> বাংলা শিল্প-সাহিত্য ও সংস্কৃতির ইতিহাস
+    </div>
+
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">🎵</span>
+            <span class="btn-content">
+                <span class="btn-title">বাংলা গানের ধারা</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">🔬</span>
+            <span class="btn-content">
+                <span class="btn-title">বাঙালির বিজ্ঞানচর্চা</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">⚽</span>
+            <span class="btn-content">
+                <span class="btn-title">বাঙালির ক্রীড়াসংস্কৃতি</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+    
+    <div class="footer-note">
+        শুভ মাজী আপনাদের জন্য এটি তৈরি করেছেন
+    </div>
+
+</body>
+</html>
